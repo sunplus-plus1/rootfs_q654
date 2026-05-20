@@ -14,8 +14,8 @@ diff -uNr gst-plugins-good-1.22.9/sys/v4l2/gstv4l2bufferpool.c gst-plugins-good-
 +  gint align_size,skip_line = 0;
 +  const GstVideoFormatInfo *finfo = pool->caps_info.finfo;
 +
-+  g_return_val_if_fail (GST_IS_VIDEO_DECODER(pool->obj->element), FALSE);
-+  g_return_val_if_fail (GST_VIDEO_FORMAT_INFO_IS_YUV(finfo), FALSE);
++  if (!GST_IS_VIDEO_DECODER(pool->obj->element)) return FALSE;
++  if (!GST_VIDEO_FORMAT_INFO_IS_YUV(finfo)) return FALSE;
 +
 +  GST_DEBUG_OBJECT (pool, "Fixed decode output aligned");
 +
